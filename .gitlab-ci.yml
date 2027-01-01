@@ -1,0 +1,12 @@
+.template: &template
+  script:
+    - python -m pip install .[tests]
+    - python -m pytest --nbval
+
+test-testghapythonpackage-python3.11:
+  image: python:3.11
+  <<: *template
+
+test-testghapythonpackage-python3.15:
+  image: python:3.15
+  <<: *template
